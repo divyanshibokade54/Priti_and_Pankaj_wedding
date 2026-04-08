@@ -176,26 +176,70 @@ gsap.to('#closingInner', {
 var bgMusic = document.getElementById('bgMusic');
 var welcomeOverlay = document.getElementById('welcomeOverlay');
 var openInvBtn = document.getElementById('openInvBtn');
+var curtain = document.getElementById('CURTAIN');
+var prompt = document.getElementById('curtPrompt');
 
 bgMusic.volume = 0.5;
 document.body.style.overflow = 'hidden'; // Prevent scrolling until opened
 
-if (openInvBtn) {
-  openInvBtn.addEventListener('click', function () {
-    // Reveal site and play music
-    document.body.style.overflow = 'auto'; // allow scroll
+function showCurtainAfterWelcome() {
+  if (!curtain || !prompt) return;
+
+  curtain.style.display = 'block';
+  prompt.style.display = 'block';
+  curtain.classList.remove('open');
+  prompt.classList.remove('hide');
+}
+
+function revealWelcomeAndShowCurtain() {
+  document.body.style.overflow = 'hidden';
+
+  showCurtainAfterWelcome(); // show instantly underneath the fading overlay
+
+  if (welcomeOverlay) {
     welcomeOverlay.style.opacity = '0';
     welcomeOverlay.style.visibility = 'hidden';
-    
-    bgMusic.play().catch(function(e) { 
-      console.log('Audio error:', e); 
-    });
-    
+
     setTimeout(function() {
       welcomeOverlay.style.display = 'none';
-      ScrollTrigger.refresh(); // recalculate animations now that it's visible
-    }, 1000); // match transition
+    }, 1000);
+  }
+}
+
+function openCurtain() {
+  if (curtain) {
+    curtain.classList.add('open');
+    curtain.style.pointerEvents = 'none';
+  }
+  if (prompt) {
+    prompt.classList.add('hide');
+  }
+
+  bgMusic.play().catch(function(e) {
+    console.log('Audio error:', e);
   });
+
+  document.body.style.overflow = 'auto';
+
+  setTimeout(function () {
+    if (curtain) {
+      curtain.style.display = 'none';
+    }
+    if (prompt) {
+      prompt.style.display = 'none';
+    }
+    ScrollTrigger.refresh(); // recalculate animations now that everything is visible
+  }, 1800);
+}
+
+window.openCurtain = openCurtain;
+
+if (openInvBtn) {
+  openInvBtn.addEventListener('click', revealWelcomeAndShowCurtain);
+}
+
+if (curtain) {
+  curtain.addEventListener('click', openCurtain);
 }
 
 (function tick() { ScrollTrigger.update(); requestAnimationFrame(tick); })();
