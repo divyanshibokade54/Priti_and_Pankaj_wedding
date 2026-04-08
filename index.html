@@ -1,996 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Aadarsh weds Nikita · 20 April 2026</title>
-
-  <!-- Standard Description -->
-  <meta name="description" content="You are joyfully invited to the wedding celebration of Aadarsh & Nikita." />
-
-  <!-- Open Graph / WhatsApp / Facebook Preview Tags -->
-  <meta property="og:title" content="Aadarsh weds Nikita · Wedding Invitation" />
-  <meta property="og:description" content="You are joyfully invited to the wedding celebration of Aadarsh & Nikita." />
-  <meta property="og:image"
-    content="https://images.squarespace-cdn.com/content/v1/63e141707d6d3b04b6c65558/57ad29fd-3af3-4b86-ae59-ecb8cf3f1c10/Madeline+Faye+Photography+Dallas+Fort+Worth+Studio+Sunset+Couples+Portrait.jpg" />
+  <title>Pankaj weds Priti · 29 April 2025</title>
+  <meta name="description" content="पंकज आणि प्रीती यांच्या शुभविवाहाचे निमंत्रण. 29 एप्रिल 2025." />
+  <meta property="og:title" content="पंकज weds प्रीती · Wedding Invitation" />
+  <meta property="og:description" content="पंकज आणि प्रीती यांच्या शुभविवाहाचे निमंत्रण." />
   <meta property="og:type" content="website" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-
-  <link rel="icon" type="image/jpeg"
-    href="https://images.squarespace-cdn.com/content/v1/63e141707d6d3b04b6c65558/57ad29fd-3af3-4b86-ae59-ecb8cf3f1c10/Madeline+Faye+Photography+Dallas+Fort+Worth+Studio+Sunset+Couples+Portrait.jpg">
+  <link rel="icon" type="image/png" href="ganesh.png">
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+Devanagari:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+Devanagari:wght@300;400;500;600&family=Cinzel:wght@400;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
     rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <style>
-    /* ── TOKENS ── */
-    :root {
-      --gold: #C9A84C;
-      --gold2: #E8C876;
-      --gold3: #A07828;
-      --gold4: #6B4F10;
-      --cream: #FBF5E6;
-      --cream2: #F5E8C8;
-      --ivory: #FFFFF0;
-      --red: #8B0000;
-      --red2: #A0182A;
-      --maroon: #6B0F1A;
-      --dk: #100800;
-      --dk2: #1C0E00;
-      --dk3: #2A1500;
-      --text: #2C1A00;
-      --marigold: #FF8C00;
-      --marigold2: #FFB300;
-    }
-
-    /* ── RESET ── */
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--dk);
-      color: var(--cream);
-      font-family: 'Cormorant Garamond', serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── NOISE OVERLAY ── */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      opacity: .03;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* ── FLOATING PETALS ── */
-    .petal-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 100;
-      overflow: hidden;
-    }
-
-    .petal {
-      position: absolute;
-      top: -20px;
-      border-radius: 60% 0 60% 0;
-      opacity: 0;
-      animation: petalDrift linear infinite;
-    }
-
-    @keyframes petalDrift {
-      0% {
-        opacity: 0;
-        transform: translateY(-20px) rotate(0deg) translateX(0);
-      }
-
-      5% {
-        opacity: .7;
-      }
-
-      50% {
-        transform: translateY(50vh) rotate(280deg) translateX(20px);
-      }
-
-      95% {
-        opacity: .3;
-      }
-
-      100% {
-        opacity: 0;
-        transform: translateY(108vh) rotate(560deg) translateX(-15px);
-      }
-    }
-
-    /* ── PAITHANI BAND ── */
-    .band {
-      height: 10px;
-      background: repeating-linear-gradient(90deg,
-          var(--red) 0, var(--red) 6px,
-          var(--gold) 6px, var(--gold) 12px,
-          #1B4D2E 12px, #2E7D45 18px,
-          var(--gold) 18px, var(--gold) 24px,
-          var(--red) 24px);
-    }
-
-    /* ══════════════════════════════════════
-   HERO / COVER
-══════════════════════════════════════ */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      background: radial-gradient(ellipse at 40% 30%, #3D1800 0%, #1C0E00 55%, #0D0600 100%);
-      padding: clamp(48px, 8vw, 100px) clamp(20px, 5vw, 60px);
-    }
-
-    /* Mandala BG */
-    .mandala-bg {
-      position: absolute;
-      width: clamp(380px, 90vw, 1000px);
-      opacity: .045;
-      animation: slowSpin 90s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes slowSpin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* OM glyph */
-    .hero-om {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(36px, 7vw, 72px);
-      color: var(--gold);
-      text-shadow: 0 0 40px rgba(201, 168, 76, .8);
-      animation: omBreath 3s ease-in-out infinite alternate;
-      opacity: 0;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 8px;
-    }
-
-    @keyframes omBreath {
-      from {
-        text-shadow: 0 0 20px rgba(201, 168, 76, .5);
-        transform: scale(.97);
-      }
-
-      to {
-        text-shadow: 0 0 60px rgba(232, 200, 118, .9), 0 0 100px rgba(201, 168, 76, .3);
-        transform: scale(1.02);
-      }
-    }
-
-    .hero-bless {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(13px, 1.6vw, 17px);
-      font-style: italic;
-      color: rgba(232, 200, 118, .7);
-      letter-spacing: .25em;
-      text-align: center;
-      opacity: 0;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 24px;
-    }
-
-    /* Golden divider */
-    .gold-rule {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      position: relative;
-      z-index: 2;
-      opacity: 0;
-    }
-
-    .gold-rule .line {
-      height: 1px;
-      flex: 1;
-      max-width: 120px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-
-    .gold-rule .line.r {
-      background: linear-gradient(90deg, var(--gold), transparent);
-    }
-
-    .gold-rule .gem {
-      color: var(--gold);
-      font-size: 18px;
-    }
-
-    /* Couple names hero */
-    .hero-names {
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      opacity: 0;
-      margin: 20px 0;
-    }
-
-    .hero-groom-name {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(28px, 6vw, 72px);
-      font-weight: 700;
-      color: var(--gold2);
-      letter-spacing: .06em;
-      line-height: 1.1;
-      text-shadow: 0 0 40px rgba(201, 168, 76, .4);
-    }
-
-    .hero-weds {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(18px, 3vw, 36px);
-      color: rgba(251, 245, 230, .5);
-      display: block;
-      margin: 8px 0;
-      letter-spacing: .15em;
-    }
-
-    .hero-bride-name {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(28px, 6vw, 72px);
-      font-weight: 700;
-      color: var(--gold2);
-      letter-spacing: .06em;
-      line-height: 1.1;
-      text-shadow: 0 0 40px rgba(201, 168, 76, .4);
-    }
-
-    .hero-date {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(14px, 2vw, 20px);
-      color: rgba(251, 245, 230, .55);
-      letter-spacing: .2em;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      opacity: 0;
-      margin-top: 8px;
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(201, 168, 76, .4);
-      font-size: 11px;
-      letter-spacing: .3em;
-      animation: bounce 2.5s ease-in-out infinite;
-    }
-
-    @keyframes bounce {
-
-      0%,
-      100% {
-        transform: translateX(-50%) translateY(0);
-        opacity: .4;
-      }
-
-      50% {
-        transform: translateX(-50%) translateY(-8px);
-        opacity: .8;
-      }
-    }
-
-    /* Diya row */
-    .diya-row {
-      display: flex;
-      gap: clamp(12px, 3vw, 36px);
-      opacity: 0;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 20px;
-    }
-
-    .diya svg {
-      width: clamp(24px, 3.5vw, 42px);
-      filter: drop-shadow(0 0 10px rgba(255, 180, 50, .9));
-      animation: flicker 1.2s ease-in-out infinite alternate;
-    }
-
-    .diya:nth-child(2) svg {
-      animation-delay: .3s;
-    }
-
-    .diya:nth-child(3) svg {
-      animation-delay: .6s;
-    }
-
-    .diya:nth-child(4) svg {
-      animation-delay: .15s;
-    }
-
-    .diya:nth-child(5) svg {
-      animation-delay: .45s;
-    }
-
-    @keyframes flicker {
-      from {
-        filter: drop-shadow(0 0 7px rgba(255, 160, 40, .7));
-      }
-
-      to {
-        filter: drop-shadow(0 0 20px rgba(255, 220, 80, 1));
-      }
-    }
-
-    .hero-mantra {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(14px, 1.8vw, 19px);
-      color: var(--gold2);
-      text-align: center;
-      line-height: 1.8;
-      margin-top: -20px;
-      margin-bottom: clamp(20px, 4vw, 32px);
-      opacity: 0;
-      position: relative;
-      z-index: 2;
-      font-weight: 500;
-      text-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
-    }
-
-    /* ══════════════════════════════════════
-   SECTIONS COMMON
-══════════════════════════════════════ */
-    section {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .S {
-      padding: clamp(60px, 9vw, 110px) clamp(20px, 5vw, 60px);
-    }
-
-    .SI {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .sec-head {
-      text-align: center;
-      margin-bottom: clamp(36px, 5vw, 64px);
-    }
-
-    .sec-head .en {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(20px, 3.2vw, 38px);
-      color: var(--gold2);
-      display: block;
-      letter-spacing: .1em;
-    }
-
-    .sec-head .hi {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(14px, 2vw, 22px);
-      color: var(--gold);
-      display: block;
-      margin-top: 4px;
-      opacity: .85;
-    }
-
-    .ornament {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 12px;
-    }
-
-    .ornament span {
-      height: 1px;
-      width: clamp(40px, 7vw, 90px);
-      background: linear-gradient(90deg, transparent, var(--gold3));
-    }
-
-    .ornament span:last-child {
-      background: linear-gradient(90deg, var(--gold3), transparent);
-    }
-
-    .ornament i {
-      color: var(--gold);
-      font-style: normal;
-      font-size: 15px;
-    }
-
-    /* ══════════════════════════════════════
-   INVITATION SCROLL
-══════════════════════════════════════ */
-    #invite {
-      background: linear-gradient(160deg, #1C0E00, #0D0600, #221000);
-    }
-
-    .scroll-card {
-      max-width: 780px;
-      margin: 0 auto;
-      background: linear-gradient(160deg, #FDF5E0, #F5E6B8, #FDF5E0);
-      border-radius: 10px;
-      padding: clamp(32px, 5vw, 68px) clamp(24px, 5vw, 60px);
-      position: relative;
-      box-shadow:
-        0 0 0 2px var(--gold3),
-        0 0 0 5px rgba(201, 168, 76, .15),
-        0 40px 80px rgba(0, 0, 0, .65);
-      opacity: 0;
-      transform: translateY(50px);
-    }
-
-    /* Corner ornaments */
-    .sc-c {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      border-color: var(--gold3);
-      border-style: solid;
-      opacity: .65;
-    }
-
-    .sc-c.tl {
-      top: 12px;
-      left: 12px;
-      border-width: 2px 0 0 2px;
-    }
-
-    .sc-c.tr {
-      top: 12px;
-      right: 12px;
-      border-width: 2px 2px 0 0;
-    }
-
-    .sc-c.bl {
-      bottom: 12px;
-      left: 12px;
-      border-width: 0 0 2px 2px;
-    }
-
-    .sc-c.br {
-      bottom: 12px;
-      right: 12px;
-      border-width: 0 2px 2px 0;
-    }
-
-    .sc-top-text {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(14px, 2vw, 20px);
-      color: var(--red2);
-      text-align: center;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .sc-rule {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold3), transparent);
-      margin: 14px 0;
-    }
-
-    .sc-bless {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(14px, 1.8vw, 18px);
-      color: #4A2800;
-      text-align: center;
-      line-height: 1.9;
-      opacity: .85;
-    }
-
-    /* Family blocks */
-    .family-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 20px;
-      align-items: start;
-      margin: 24px 0;
-    }
-
-    @media(max-width:600px) {
-      .family-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .family-block {
-      text-align: center;
-    }
-
-    .family-name {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(18px, 2.5vw, 26px);
-      font-weight: 700;
-      color: var(--red2);
-      margin-bottom: 10px;
-    }
-
-    .family-line {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(12px, 1.5vw, 15px);
-      color: #5A3200;
-      line-height: 1.9;
-    }
-
-    .family-line strong {
-      color: var(--red2);
-      font-weight: 600;
-    }
-
-    .family-loc {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 13px;
-      color: rgba(90, 50, 0, .6);
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .family-divider {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding-top: 28px;
-    }
-
-    .family-divider .vline {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(180deg, transparent, var(--gold3), transparent);
-    }
-
-    .family-divider .with {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(22px, 3vw, 32px);
-      color: var(--gold3);
-      letter-spacing: .05em;
-    }
-
-    @media(max-width:600px) {
-      .family-divider {
-        flex-direction: row;
-        padding-top: 0;
-      }
-
-      .family-divider .vline {
-        width: 60px;
-        height: 1px;
-      }
-    }
-
-    /* ══════════════════════════════════════
-   CARICATURE COUPLE
-══════════════════════════════════════ */
-    #couple {
-      background: linear-gradient(180deg, #1C0E00, #130900, #1C0E00);
-    }
-
-    .caricature-wrap {
-      display: flex;
-      gap: clamp(24px, 5vw, 60px);
-      align-items: flex-end;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0;
-      transform: translateY(40px);
-    }
-
-    .caricature-card {
-      text-align: center;
-      flex: 0 0 auto;
-    }
-
-    .caricature-svg-wrap {
-      width: clamp(140px, 20vw, 220px);
-      height: clamp(200px, 28vw, 300px);
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .caricature-svg-wrap svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .caricature-name {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(16px, 2.2vw, 22px);
-      color: var(--gold2);
-      margin-top: 14px;
-      font-weight: 700;
-    }
-
-    .caricature-sub {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 13px;
-      color: rgba(232, 200, 118, .5);
-      margin-top: 4px;
-    }
-
-    .couple-amp {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(48px, 8vw, 90px);
-      color: var(--gold);
-      line-height: 1;
-      padding-bottom: 40px;
-      animation: ampGlow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes ampGlow {
-      from {
-        text-shadow: 0 0 10px rgba(201, 168, 76, .4);
-      }
-
-      to {
-        text-shadow: 0 0 40px rgba(232, 200, 118, 1), 0 0 80px rgba(201, 168, 76, .3);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .caricature-wrap {
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .couple-amp {
-        padding-bottom: 0;
-        margin: 10px 0;
-      }
-    }
-
-    /* ══════════════════════════════════════
-   CEREMONIES
-══════════════════════════════════════ */
-    #ceremonies {
-      background: linear-gradient(180deg, #130900, #0D0600, #130900);
-    }
-
-    .cer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: clamp(16px, 2.5vw, 28px);
-    }
-
-    .cer-card {
-      background: linear-gradient(145deg, rgba(201, 168, 76, .07), rgba(139, 0, 0, .07));
-      border: 1px solid rgba(201, 168, 76, .22);
-      border-radius: 18px;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(44px);
-      transition: border-color .3s, box-shadow .3s, transform .3s;
-    }
-
-    .cer-card:hover {
-      border-color: rgba(201, 168, 76, .55);
-      box-shadow: 0 20px 50px rgba(201, 168, 76, .12);
-      transform: translateY(-4px);
-    }
-
-    /* Ceremony illustration */
-    .cer-art {
-      width: 100%;
-      height: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cer-art svg {
-      width: 90%;
-      height: 90%;
-      max-width: 220px;
-    }
-
-    /* Gradient overlay on art */
-    .cer-art::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, rgba(19, 9, 0, .4), transparent 80%);
-      pointer-events: none;
-    }
-
-    .cer-body {
-      padding: clamp(16px, 2.5vw, 24px);
-    }
-
-    .cer-emoji {
-      font-size: 28px;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .cer-title-en {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(14px, 1.8vw, 18px);
-      color: var(--gold2);
-      letter-spacing: .1em;
-    }
-
-    .cer-title-hi {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(13px, 1.6vw, 17px);
-      color: var(--gold);
-      display: block;
-      margin-top: 2px;
-      opacity: .85;
-    }
-
-    .cer-divider {
-      width: 40px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 12px 0;
-    }
-
-    .cer-detail {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .cer-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(13px, 1.5vw, 15px);
-      color: rgba(251, 245, 230, .7);
-      line-height: 1.5;
-    }
-
-    .cer-row .ic {
-      font-size: 14px;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .cer-note {
-      margin-top: 10px;
-      background: rgba(201, 168, 76, .08);
-      border-left: 2px solid var(--gold3);
-      padding: 8px 12px;
-      border-radius: 0 6px 6px 0;
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(11px, 1.3vw, 13px);
-      color: rgba(232, 200, 118, .75);
-      line-height: 1.6;
-    }
-
-    /* BARAT special card */
-    .barat-card {
-      background: linear-gradient(135deg, rgba(139, 0, 0, .15), rgba(201, 168, 76, .08));
-      border: 1px solid rgba(139, 0, 0, .35);
-      border-radius: 16px;
-      padding: clamp(20px, 3vw, 36px);
-      text-align: center;
-      opacity: 0;
-      transform: translateY(30px);
-      margin-top: 16px;
-    }
-
-    .barat-card .bc-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(14px, 1.8vw, 18px);
-      color: var(--gold2);
-      letter-spacing: .1em;
-      margin-bottom: 10px;
-    }
-
-    .barat-card .bc-en {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(14px, 1.7vw, 17px);
-      color: rgba(251, 245, 230, .75);
-      line-height: 1.8;
-    }
-
-    .barat-card .bc-hi {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(12px, 1.5vw, 15px);
-      color: var(--gold);
-      margin-top: 8px;
-      opacity: .8;
-      line-height: 1.7;
-    }
-
-    /* Contact strip */
-    .contact-strip {
-      text-align: center;
-      margin-top: clamp(28px, 4vw, 48px);
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    .contact-strip p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(14px, 1.7vw, 18px);
-      color: rgba(251, 245, 230, .6);
-      margin-bottom: 8px;
-    }
-
-    .contact-strip .phones {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(15px, 2vw, 20px);
-      color: var(--gold2);
-      letter-spacing: .1em;
-    }
-
-    /* ══════════════════════════════════════
-   CLOSING / BLESSINGS
-══════════════════════════════════════ */
-    #closing {
-      background: linear-gradient(180deg, #0D0600, #1C0E00);
-      text-align: center;
-      padding-bottom: clamp(20px, 4vw, 40px);
-    }
-
-    .closing-inner {
-      max-width: 700px;
-      margin: 0 auto;
-      opacity: 0;
-      transform: translateY(40px);
-    }
-
-    .closing-om {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(48px, 9vw, 90px);
-      color: var(--gold);
-      text-shadow: 0 0 50px rgba(201, 168, 76, .7);
-      animation: omBreath 3s ease-in-out infinite alternate;
-      display: block;
-      margin-bottom: 16px;
-    }
-
-    .closing-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 4vw, 42px);
-      font-style: italic;
-      color: var(--gold2);
-      margin-bottom: 20px;
-      line-height: 1.3;
-    }
-
-    .closing-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(15px, 1.9vw, 20px);
-      color: rgba(251, 245, 230, .7);
-      line-height: 2;
-      margin-bottom: 20px;
-    }
-
-    .closing-hi {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: clamp(13px, 1.7vw, 18px);
-      color: var(--gold);
-      opacity: .8;
-      line-height: 1.9;
-    }
-
-    .closing-rule {
-      height: 1px;
-      max-width: 200px;
-      margin: 28px auto;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .closing-sign {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: clamp(14px, 1.8vw, 20px);
-      color: rgba(201, 168, 76, .6);
-      letter-spacing: .15em;
-    }
-
-    .closing-emojis {
-      font-size: clamp(20px, 3vw, 28px);
-      letter-spacing: 10px;
-      margin-top: 16px;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--dk);
-      border-top: 1px solid rgba(201, 168, 76, .12);
-      padding: 24px;
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 13px;
-      color: rgba(201, 168, 76, .3);
-      letter-spacing: .15em;
-    }
-
-    /* ── REVEAL helpers ── */
-    .rv {
-      opacity: 0;
-      transform: translateY(40px);
-    }
-
-    /* ── MUSIC BTN ── */
-    #musicBtn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 45px;
-      height: 45px;
-      background: #8B0000;
-      color: #F5E8C0;
-      border-radius: 50%;
-      text-align: center;
-      line-height: 45px;
-      cursor: pointer;
-      z-index: 999;
-      font-size: 20px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-      transition: transform 0.3s, background 0.3s;
-    }
-
-    #musicBtn:hover {
-      transform: scale(1.1);
-      background: #6B0010;
-    }
-
-    .music-off::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 15%;
-      width: 70%;
-      height: 2px;
-      background: #fff;
-      transform: rotate(-45deg);
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
 
   <audio id="bgMusic" src="filhall_instrumental.mp3" loop preload="auto"></audio>
-  <div id="musicBtn" onclick="toggleMusic()">♫</div>
+  <button id="musicBtn" onclick="toggleMusic()">♫</button>
 
   <!-- Petals -->
   <div class="petal-canvas" id="petals"></div>
 
   <!-- ══ HERO ══ -->
   <section id="hero">
-
     <!-- Mandala SVG background -->
     <svg class="mandala-bg" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
       <g fill="none" stroke="#C9A84C">
@@ -1016,12 +53,14 @@
         </g>
       </g>
     </svg>
-    
-    <!-- Lord Ganesha Image -->
-    <div style="text-align: center; margin-top: 30px; margin-bottom: 10px; z-index: 2; position: relative;">
-      <img src="ganesh.png" alt="Shree Ganeshay Namah" style="width: 120px; filter: drop-shadow(0px 0px 8px rgba(201, 168, 76, 0.4));" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3595/3595568.png'">
+
+    <!-- Lord Ganesha -->
+    <div style="text-align:center;margin-top:30px;margin-bottom:10px;z-index:2;position:relative;">
+      <img src="ganesh.png" alt="श्री गणेशाय नमः" style="width:120px;filter:drop-shadow(0 0 8px rgba(201,168,76,.4));"
+        onerror="this.src='https://cdn-icons-png.flaticon.com/512/3595/3595568.png'">
     </div>
-<br><br><br>
+    <br><br>
+
     <!-- Mantra -->
     <div class="hero-mantra" id="heroMantra">
       मङ्गलम् भगवान् विष्णुः मङ्गलम् गरुड़ध्वजः ।<br />
@@ -1030,7 +69,6 @@
 
     <!-- Diyas -->
     <div class="diya-row" id="diyas">
-      <!-- Diya SVG x5 -->
       <div class="diya"><svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg">
           <g style="animation:flicker 1.2s ease-in-out infinite alternate;transform-origin:30px 20px">
             <ellipse cx="30" cy="17" rx="6" ry="11" fill="#FFF3CD" opacity=".9" />
@@ -1101,23 +139,21 @@
     </div>
 
     <div class="hero-om" id="heroOm">ॐ</div>
-    <div class="hero-bless" id="heroBless">With the Blessings of Elders &amp; the Grace of God</div>
+    <div class="hero-bless" id="heroBless">वडीलधाऱ्यांच्या आशीर्वादाने व देवाच्या कृपेने</div>
 
     <div class="gold-rule" id="heroRule1">
       <span class="line"></span><span class="gem">✦</span><span class="line r"></span>
     </div>
 
     <div class="hero-names" id="heroNames">
-      <span class="hero-groom-name">AADARSH GUPTA</span>
+      <span class="hero-groom-name">Pankaj</span>
       <span class="hero-weds">weds</span>
-      <span class="hero-bride-name">NIKITA GUPTA</span>
+      <span class="hero-bride-name">Priti</span>
     </div>
 
     <div class="gold-rule rv" id="heroRule2" style="margin-top:4px;">
       <span class="line"></span><span class="gem">✦</span><span class="line r"></span>
     </div>
-
-    <div class="hero-date rv" id="heroDate">20th April 2026 &nbsp;·&nbsp; Forbesganj, Bihar</div>
 
     <div class="hero-scroll">↓ &nbsp; Scroll to explore &nbsp; ↓</div>
   </section>
@@ -1143,25 +179,23 @@
         <div class="sc-rule"></div>
 
         <p class="sc-bless">
-          With the blessings of our elders and the grace of the Almighty,<br />
-          we joyfully announce the wedding of our beloved
+          स्नेह आणि आपुलकीच्या अगत्याने, आमच्या लाडक्या पंकज आणि प्रीती यांचा शुभविवाह संपन्न होत आहे.<br />
+          या मंगल प्रसंगी आपण उपस्थित राहून वधु-वरांना शुभाशीर्वाद द्यावेत, ही नम्र विनंती.
         </p>
 
         <div class="sc-rule" style="margin-top:18px;"></div>
 
         <div class="family-grid">
-          <!-- Groom side -->
+
+          <!-- Bride side -->
           <div class="family-block">
-            <div class="family-name">AADARSH GUPTA</div>
+            <div class="family-name">चि. सौ. का. प्रीती</div>
             <div class="family-line">
-              <strong>Grandson of:</strong><br />
-              Late Shri Tapeshwar Prasad Gupta<br />
-              &amp; Smt. Prabhavati Devi<br /><br />
-              <strong>Son of:</strong><br />
-              Shri Ramkumar Gupta<br />
-              &amp; Smt. Saroj Devi
+              <strong>कन्या:</strong><br />
+              सौ. नंदाताई<br />
+              व श्री वासुदेवरावजी फरकसे
             </div>
-            <div class="family-loc">📍 Forbesganj, Bihar</div>
+            <div class="family-loc">📍 मु. मोहगाव (हवेली), ता. सौसर, जि. पांडुर्णा (म.प्र.)</div>
           </div>
 
           <!-- Divider -->
@@ -1171,25 +205,40 @@
             <div class="vline"></div>
           </div>
 
-          <!-- Bride side -->
+          <!-- Groom side -->
           <div class="family-block">
-            <div class="family-name">NIKITA GUPTA</div>
+            <div class="family-name">चि. पंकज</div>
             <div class="family-line">
-              <strong>Granddaughter of:</strong><br />
-              Late Shri Lal Babu Gupta<br />
-              &amp; Late Smt. Devi<br /><br />
-              <strong>Daughter of:</strong><br />
-              Shri Rajesh Gupta<br />
-              &amp; Smt. Babita Gupta
+              <strong>पुत्र:</strong><br />
+              श्रीमती शारदाताई<br />
+              व स्व. श्री वामनरावजी बंजारी
             </div>
-            <div class="family-loc">📍 Mau, Uttar Pradesh</div>
+            <div class="family-loc">📍 मु. कन्हान, ता. पारशिवनी, जि. नागपूर</div>
           </div>
+
+          <!-- Divider -->
+          <div class="family-divider">
+            <div class="vline"></div>
+            <div class="with">&amp;</div>
+            <div class="vline"></div>
+          </div>
+        <div class="sc-rule"></div>
+
+        <!-- Poem / Shlok -->
+        <div class="poem-box">
+          <p>
+            ब्रह्मसूत्रमध्ये सौभाग्यतंतू जुळवीत ।<br />
+            नवग्रहांच्या साक्षीने सप्तपदी चालवीत ।<br />
+            वेदमंत्र घोषांमध्ये अग्नीला साक्ष ठेवीत ।<br />
+            कन्यादान करूनी आम्ही, तुम्हा सर्वांस आमंत्रित ॥
+          </p>
         </div>
 
-        <div class="sc-rule"></div>
+        <div class="sc-rule" style="margin-top:18px;"></div>
+
         <p class="sc-bless" style="margin-top:10px;">
-          We cordially invite you to be a part of this auspicious celebration<br />
-          and bless the couple with your gracious presence.
+          या शुभप्रसंगी सहकुटुंब उपस्थित राहून<br />
+          वधू-वरांना आशीर्वाद द्यावेत ही विनंती.
         </p>
       </div>
     </div>
@@ -1197,91 +246,185 @@
 
   <div class="band"></div>
 
-  <!-- ══ CEREMONIES ══ -->
-  <section id="ceremonies" class="S">
+  <!-- ══ SCRATCH THE DATE ══ -->
+  <section id="scratchSection" class="S">
     <div class="SI">
       <div class="sec-head rv">
-        <span class="en">Wedding Ceremonies</span>
-        <span class="hi">विवाह कार्यक्रम</span>
+        <span class="en">Scratch the Date</span>
+        <span class="hi">तारीख शोधा</span>
+        <div class="ornament"><span></span><i>✦</i><span></span></div>
+      </div>
+      <div class="scratch-container rv">
+        <div class="scratch-card-wrap" id="scratchWrap">
+          <div class="scratch-glow"></div>
+          <div class="scratch-reveal">
+            <div class="reveal-date">२१ एप्रिल २०२५</div>
+            <div class="reveal-time">सकाळी ११:०५ वाजता</div>
+            <div class="reveal-label">Save the Date ✨</div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p class="scratch-hint">👆 स्वाइप करून तारीख पहा</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+
+  <div class="band"></div>
+
+  <!-- ══ THE COUPLE ══ -->
+  <section id="theCouple" class="S">
+    <div class="SI">
+      <div class="sec-head" style="justify-content: center; text-align: center;">
+        <span class="en" style="font-size: 2.5em; color: var(--gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">The Couple</span>
         <div class="ornament"><span></span><i>✦</i><span></span></div>
       </div>
 
-      <div class="cer-grid" id="cerGrid">
-
-        <!-- 1. Haldi Katha Matkor -->
-        <div class="cer-card">
-          <div class="cer-art">
-            <img src="haldi-couples-wedding-goal-ceremony.jpg" alt="Haldi Ceremony"
-              style="width: 100%; height: auto; display: block;" />
+      <div class="carousel-wrap" id="coupleGrid">
+        <div class="carousel-track">
+          <!-- Couple 1 -->
+          <div class="cer-card" style="padding-bottom: 0;">
+            <div class="cer-art" style="height: auto; min-height: 400px;">
+              <img src="couple_1.jpeg" alt="Couple 1" style="height: 100%; object-fit: cover;" />
+            </div>
           </div>
-          <div class="cer-body">
-            <span class="cer-emoji">🌿</span>
-            <div class="cer-title-en">Haldi, Katha &amp; Matkor</div>
-            <div class="cer-title-hi">हल्दी, कथा &amp; मटकोर</div>
-            <div class="cer-divider"></div>
-            <div class="cer-detail">
-              <div class="cer-row"><span class="ic">📅</span><span>18th April 2026 &nbsp;·&nbsp; Saturday</span></div>
-              <div class="cer-row"><span class="ic">⏰</span><span>6:00 PM onwards</span></div>
-              <div class="cer-row"><span class="ic">📍</span><span>Residence (Balaji Furniture)<br />D.D. Road,
-                  Chhuapatti, Forbesganj</span></div>
+          <!-- Couple 2 -->
+          <div class="cer-card" style="padding-bottom: 0;">
+            <div class="cer-art" style="height: auto; min-height: 400px;">
+              <img src="couple_2.jpeg" alt="Couple 2" style="height: 100%; object-fit: cover;" />
+            </div>
+          </div>
+          <!-- Couple 3 -->
+          <div class="cer-card" style="padding-bottom: 0;">
+            <div class="cer-art" style="height: auto; min-height: 400px;">
+              <img src="couple_3.jpeg" alt="Couple 3" style="height: 100%; object-fit: cover;" />
+            </div>
+          </div>
+          <!-- Couple 4 -->
+          <div class="cer-card" style="padding-bottom: 0;">
+            <div class="cer-art" style="height: auto; min-height: 400px;">
+              <img src="couple_4.jpeg" alt="Couple 4" style="height: 100%; object-fit: cover;" />
             </div>
           </div>
         </div>
-
-        <!-- 2. Sangeet Night -->
-        <div class="cer-card">
-          <div class="cer-art">
-            <img src="indian-bride-groom-traditional-wedding-260nw-2723100851.jpg" alt="Sangeet Night"
-              style="width: 100%; height: auto; display: block;" />
-          </div>
-          <div class="cer-body">
-            <span class="cer-emoji">🎶</span>
-            <div class="cer-title-en">Sangeet Night</div>
-            <div class="cer-title-hi">संगीत संध्या</div>
-            <div class="cer-divider"></div>
-            <div class="cer-detail">
-              <div class="cer-row"><span class="ic">📅</span><span>19th April 2026 &nbsp;·&nbsp; Sunday</span></div>
-              <div class="cer-row"><span class="ic">⏰</span><span>7:00 PM onwards</span></div>
-              <div class="cer-row"><span class="ic">📍</span><span>Samta Bhawan<br />Near State Bank, Forbesganj</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Shubh Vivah & Reception -->
-        <div class="cer-card">
-          <div class="cer-art">
-            <img src="images.jpg" alt="Shubh Vivah"
-              style="width: 100%; height: auto; display: block;" />
-          </div>
-          <div class="cer-body">
-            <span class="cer-emoji">💍</span>
-            <div class="cer-title-en">Shubh Vivah &amp; Reception</div>
-            <div class="cer-title-hi">शुभ विवाह &amp; रिसेप्शन</div>
-            <div class="cer-divider"></div>
-            <div class="cer-detail">
-              <div class="cer-row"><span class="ic">📅</span><span>20th April 2026 &nbsp;·&nbsp; Monday</span></div>
-              <div class="cer-row"><span class="ic">📍</span><span>Samta Bhawan<br />Near State Bank, Forbesganj</span>
-              </div>
-            </div>
-            <div class="cer-note">
-              बारात अपने निज निवास से शाम 7:00 बजे समता भवन के लिए प्रस्थान करेगी।<br />
-              <span style="opacity:.7;font-family:'Cormorant Garamond',serif;font-style:italic;">Barat departs at 7:00
-                PM from residence towards Samta Bhawan.</span>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /cer-grid -->
-
-      <!-- Contact -->
-      <div class="contact-strip" id="contactStrip">
-        <p>For queries &amp; confirmations</p>
-        <div class="phones">📞 &nbsp; 9060544720 &nbsp;·&nbsp; 9739947695</div>
       </div>
-
     </div>
   </section>
+
+  <div class="band"></div>
+
+  <!-- ══ CEREMONIES CAROUSEL ══ -->
+  <section id="ceremonies" class="S">
+    <div class="SI">
+      <div class="sec-head " style="justify-content: center; text-align: center;">
+        <span class="en" style="font-size: 2.5em; color: var(--gold); text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Wedding Ceremonies</span>
+        <div class="ornament"><span></span><i>✦</i><span></span></div>
+      </div>
+
+      <div class="carousel-wrap" id="cerGrid">
+        <div class="carousel-track" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; overflow-x: visible; scroll-snap-type: none;">
+
+          <!-- 1. Mehendi -->
+          <div class="cer-card">
+            <div class="cer-art">
+              <img src="mehendi_ch.jpg" alt="Mehendi" />
+            </div>
+            <div class="cer-body">
+              <span class="cer-emoji">🌿</span>
+              <div class="cer-title-en">Mehendi</div>
+              <div class="cer-title-hi">मेहंदी</div>
+              <div class="cer-divider"></div>
+              <div class="cer-detail">
+                <div class="cer-row"><span class="ic">📅</span><span>१८ एप्रिल २०२६ · शनिवार</span></div>
+                <div class="cer-row"><span class="ic">⏰</span><span>संध्याकाळी </span></div>
+                <div class="cer-row"><span class="ic">📍</span><span>मोहगाव (हवेली)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Haldi -->
+          <div class="cer-card">
+            <div class="cer-art">
+              <img src="haldi-couples-wedding-goal-ceremony.jpg" alt="Haldi" />
+            </div>
+            <div class="cer-body">
+              <span class="cer-emoji">🌻</span>
+              <div class="cer-title-en">Haldi</div>
+              <div class="cer-title-hi">हळदी</div>
+              <div class="cer-divider"></div>
+              <div class="cer-detail">
+                <div class="cer-row"><span class="ic">📅</span><span>१९ एप्रिल २०२६ · रविवार</span></div>
+                <div class="cer-row"><span class="ic">⏰</span><span>संध्याकाळी </span></div>
+                <div class="cer-row"><span class="ic">📍</span><span>मोहगाव (हवेली)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Shubh Vivah -->
+          <div class="cer-card">
+            <div class="cer-art">
+              <img src="indian-bride-groom-traditional-wedding-260nw-2723100851.jpg" alt="Shubh Vivah" />
+            </div>
+            <div class="cer-body">
+              <span class="cer-emoji">💍</span>
+              <div class="cer-title-en">Shubh Vivah</div>
+              <div class="cer-title-hi">शुभ विवाह</div>
+              <div class="cer-divider"></div>
+              <div class="cer-detail">
+                <div class="cer-row"><span class="ic">📅</span><span>वैशाख शुद्ध पक्ष ५, मंगळवार</span></div>
+                <div class="cer-row"><span class="ic">📅</span><span>दि. २१ एप्रिल २०२६</span></div>
+                <div class="cer-row"><span class="ic">⏰</span><span>सकाळी ११:०५ वाजता</span></div>
+                <div class="cer-row"><span class="ic">📍</span><span><a href="https://maps.app.goo.gl/b8YdrjHtQHhuAUdw9" target="_blank" style="color: inherit; text-decoration: none;">माँ भगवती सेलिब्रेशन हॉल<br/> बालाजी लॉन, मोहगाव (हवेली), ता. सौसर, जि. पांडुर्णा</a></span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+
+  <!-- ══ FAMILY DETAILS ══ -->
+  <section id="familyDetails" class="S">
+    <div class="SI">
+      <div class="sec-head rv">
+        <span class="en">Family</span>
+        <span class="hi">कुटुंब परिचय</span>
+        <div class="ornament"><span></span><i>✦</i><span></span></div>
+      </div>
+
+      <div class="family-details-grid">
+
+        <!-- Bride's Side -->
+        <div class="family-details-card">
+          <h3>वधू परिवार</h3>
+          <div class="family-member-group">
+            <h4>आपले कृपाभिलाषी</h4>
+            <p>जनार्दन फरकसे<br />विनोद फरकसे<br />संजय फरकसे</p>
+          </div>
+          <div class="family-member-group">
+            <h4>आपले विनीत</h4>
+            <p>सुरेशराव फरकसे<br />सुरेखा फरकसे<br />बारदेसावरजी फरकसे<br />नंदाताई फरकसे</p>
+          </div>
+        </div>
+
+        <!-- Groom's Side -->
+        <div class="family-details-card">
+          <h3>वर परिवार</h3>
+          <div class="family-member-group">
+            <h4>आपले कृपाभिलाषी</h4>
+            <p>बंजारी कुटुंबीय</p>
+          </div>
+          <div class="family-member-group">
+            <h4>आपले विनीत</h4>
+            <p>शारदाताई बंजारी<br />स्व. वामनरावजी बंजारी</p>
+          </div>
+        </div>
+
+      </div>
 
   <div class="band"></div>
 
@@ -1293,34 +436,32 @@
         <span class="closing-om">ॐ</span>
 
         <div class="closing-heading">
-          You are our Blessing
+          आपल्या आशीर्वादाची अपेक्षा
         </div>
 
         <p class="closing-text">
-          We invite you with all our heart to join us in celebrating<br />
-          this sacred union of two families and two souls.<br />
-          Your presence, your laughter, and your blessings<br />
-          are what will make this occasion truly complete.
+          या शुभप्रसंगी सहकुटुंब उपस्थित राहून<br />
+          वधू-वरांना आशीर्वाद द्यावेत ही विनंती.
         </p>
 
         <p class="closing-hi">
-          आपकी उपस्थिति ही हमारा सबसे बड़ा उपहार है।<br />
-          इस मंगल अवसर पर पधारकर हमें अनुग्रहीत करें।
+          आपकी उपस्थिती ही आमच्यासाठी सर्वात मोठी भेट आहे.<br />
+          या मंगल प्रसंगी पधारून आम्हाला कृतार्थ करावे.
         </p>
 
         <div class="closing-rule"></div>
 
         <p class="closing-text" style="font-style:italic;font-size:clamp(14px,1.7vw,19px);">
-          "May your blessings fill our home with love,<br />
-          joy, and prosperity for generations to come."
+          "तुमच्या आशीर्वादाने आमचे घर प्रेम,<br />
+          आनंद आणि समृद्धीने भरून जावो."
         </p>
 
         <div class="closing-rule"></div>
 
         <div class="closing-sign">
-          With Love &amp; Warmth &nbsp;—&nbsp;
+          सप्रेम &nbsp;—&nbsp;
           <strong style="color:var(--gold2);font-family:'Cinzel',serif;font-size:1.1em;">
-            The Gupta Family
+            फरकसे व बंजारी कुटुंबीय
           </strong>
         </div>
 
@@ -1329,11 +470,10 @@
         <div
           style="margin-top:15px;padding:10px;border:1px solid rgba(201,168,76,.2);border-radius:10px;background:rgba(201,168,76,.04);">
           <p
-            style="font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(14px,1.8vw,19px);color:var(--gold2);text-align:center;line-height:1.8;margin-top:20px;font-weight:500;text-shadow: 0 0 15px rgba(201,168,76,0.3);">
+            style="font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(14px,1.8vw,19px);color:var(--gold2);text-align:center;line-height:1.8;margin-top:20px;font-weight:500;text-shadow:0 0 15px rgba(201,168,76,0.3);">
             वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ |<br>
-            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
           </p>
-          
         </div>
 
       </div>
@@ -1343,123 +483,11 @@
   <!-- FOOTER -->
   <footer>
     <p style="text-align:center;font-size:13px;color:var(--gold);margin:4px 0 12px;">
-      Made with Love❤️<a href="https://theluxuryinvites.com/" target="_blank"
-        style="color:var(--gold);font-weight:500;">The Luxury Invites</a>
+      Made with Love ❤️ <a href="#" style="color:var(--gold);font-weight:500;">The Luxury Invites</a>
     </p>
   </footer>
 
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    /* ── PETALS ── */
-    (function () {
-      var c = document.getElementById('petals');
-      var cols = ['#FF8C00', '#FFB300', '#FFC107', '#FF6B35', '#C9A84C', '#FF6600', '#FFCC44', '#FF9900'];
-      for (var i = 0; i < 35; i++) {
-        var el = document.createElement('div');
-        el.className = 'petal';
-        var sz = 7 + Math.random() * 13;
-        el.style.cssText = 'left:' + (Math.random() * 100) + '%;'
-          + 'width:' + sz + 'px;height:' + sz + 'px;'
-          + 'background:' + cols[Math.floor(Math.random() * cols.length)] + ';'
-          + 'animation-duration:' + (7 + Math.random() * 14) + 's;'
-          + 'animation-delay:' + (Math.random() * 10) + 's;';
-        c.appendChild(el);
-      }
-    })();
-
-    /* ── HERO ENTRANCE ── */
-    (function () {
-      gsap.set(['#heroOm', '#heroBless', '#heroMantra', '#heroRule1', '#heroNames', '#heroRule2', '#heroDate', '#diyas'], { opacity: 0, y: 25 });
-      var tl = gsap.timeline({ delay: .3 });
-      tl.to('#heroOm', { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' })
-        .to('#heroBless', { opacity: 1, y: 0, duration: .8, ease: 'power2.out' }, '-=.5')
-        .to('#heroMantra', { opacity: 1, y: 0, duration: .9, ease: 'power2.out' }, '-=.5')
-        .to('#heroRule1', { opacity: 1, y: 0, duration: .6 }, '-=.3')
-        .to('#diyas', { opacity: 1, y: 0, duration: .8, ease: 'back.out(1.4)' }, '-=.3')
-        .to('#heroNames', { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, '-=.4')
-        .to('#heroRule2', { opacity: 1, y: 0, duration: .6 }, '-=.4')
-        .to('#heroDate', { opacity: 1, y: 0, duration: .7 }, '-=.3');
-    })();
-
-    /* ── SCROLL REVEALS ── */
-    document.querySelectorAll('.rv').forEach(function (el) {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 86%' }
-      });
-    });
-
-    /* Invitation card */
-    gsap.to('#scrollCard', {
-      opacity: 1, y: 0, duration: 1.2, ease: 'back.out(1.3)',
-      scrollTrigger: { trigger: '#scrollCard', start: 'top 80%' }
-    });
-
-    /* Caricature */
-    gsap.to('#coupleWrap', {
-      opacity: 1, y: 0, duration: 1.1, ease: 'power3.out',
-      scrollTrigger: { trigger: '#couple', start: 'top 74%' }
-    });
-
-    /* Ceremony cards stagger */
-    document.querySelectorAll('.cer-card').forEach(function (c, i) {
-      gsap.to(c, {
-        opacity: 1, y: 0, duration: .85, delay: i * 0.13, ease: 'power3.out',
-        scrollTrigger: { trigger: '#cerGrid', start: 'top 82%' }
-      });
-    });
-
-    /* Contact strip */
-    gsap.to('#contactStrip', {
-      opacity: 1, y: 0, duration: .9, ease: 'power2.out',
-      scrollTrigger: { trigger: '#contactStrip', start: 'top 88%' }
-    });
-
-    /* Closing */
-    gsap.to('#closingInner', {
-      opacity: 1, y: 0, duration: 1.2, ease: 'power3.out',
-      scrollTrigger: { trigger: '#closing', start: 'top 76%' }
-    });
-
-    /* ── MUSIC LOGIC ── */
-    var bgMusic = document.getElementById('bgMusic');
-    var musicBtn = document.getElementById('musicBtn');
-    var isPlaying = false;
-    var firstInteraction = false;
-
-    bgMusic.volume = 0.5;
-    musicBtn.classList.add('music-off');
-
-    function toggleMusic() {
-      if (isPlaying) {
-        bgMusic.pause();
-        musicBtn.classList.add('music-off');
-        isPlaying = false;
-      } else {
-        bgMusic.play().then(function () {
-          musicBtn.classList.remove('music-off');
-          isPlaying = true;
-        }).catch(function (e) {
-          console.log('Audio error:', e);
-        });
-      }
-    }
-
-    // Auto-play on first interaction
-    document.body.addEventListener('click', function (e) {
-      if (!firstInteraction) {
-        firstInteraction = true;
-        // Don't double-trigger if they clicked the button directly
-        if (e.target !== musicBtn) {
-          toggleMusic();
-        }
-      }
-    }, { once: true });
-
-    /* Keep ScrollTrigger fresh */
-    (function tick() { ScrollTrigger.update(); requestAnimationFrame(tick); })();
-  </script>
+  <script src="script.js"></script>
 </body>
 
 </html>
