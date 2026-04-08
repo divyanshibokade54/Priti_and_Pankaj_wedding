@@ -946,30 +946,59 @@ footer {
   transform: translateY(40px);
 }
 
-#musicBtn {
+/* Welcome Overlay */
+#welcomeOverlay {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 45px;
-  height: 45px;
-  background: #8B0000;
-  color: #F5E8C0;
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #FFEFD5 0%, #D8C3A5 100%);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+.welcome-card {
   text-align: center;
-  line-height: 45px;
-  cursor: pointer;
-  z-index: 999;
-  font-size: 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  transition: transform .3s, background .3s;
+  background: #FFF9E6;
+  padding: 40px;
+  border-radius: 12px;
+  border: 2px solid #C9A84C;
+  box-shadow: 0 10px 30px rgba(139,0,0,0.15);
+  animation: pulseEnvelope 2s infinite;
+}
+
+@keyframes pulseEnvelope {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+#openInvBtn {
+  margin-top: 25px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #8B0000 0%, #6B0010 100%);
+  color: #FDF5E0;
   border: none;
+  border-radius: 25px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(139, 0, 0, 0.4);
+  transition: transform 0.3s, background 0.3s;
 }
 
-#musicBtn:hover {
-  transform: scale(1.1);
-  background: #6B0010;
+#openInvBtn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #A00000 0%, #8B0000 100%);
 }
 
+/* Music Btn Removed */
 .music-off::after {
   content: '';
   position: absolute;

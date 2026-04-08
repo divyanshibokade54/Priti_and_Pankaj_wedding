@@ -36,7 +36,15 @@
 <body>
 
   <audio id="bgMusic" src="filhall_instrumental.mp3" loop preload="auto"></audio>
-  <button id="musicBtn" onclick="toggleMusic()">♫</button>
+
+  <!-- Welcome Overlay -->
+  <div id="welcomeOverlay">
+    <div class="welcome-card">
+      <h2 style="font-family:'Tiro Devanagari Marathi', serif; color:#8B0000; margin-bottom:10px;">पंकज आणि प्रीती</h2>
+      <p style="font-family:'Cormorant Garamond', serif; font-size:1.2rem; color:#A07828;">Wedding Invitation</p>
+      <button id="openInvBtn">Open Invitation</button>
+    </div>
+  </div>
 
   <!-- Petals -->
   <div class="petal-canvas" id="petals"></div>
@@ -226,7 +234,7 @@
             <div class="family-line">
               <strong>पुत्र:</strong><br />
               श्रीमती शारदाताई<br />
-              व स्व. श्री वामनरावजी बंजारी
+              व स्व. श्री वामनरावजी वंजारी
             </div>
             <div class="family-loc">📍 मु. कन्हान, ता. पारशिवनी, जि. नागपूर</div>
           </div>
@@ -422,7 +430,7 @@
           </div>
           <div class="family-member-group">
             <h4>आपले विनीत</h4>
-            <p>सुरेशराव फरकसे<br />सुरेखा फरकसे<br />बारदेसावरजी फरकसे<br />नंदाताई फरकसे</p>
+            <p>सुरेशराव फरकसे<br />सुरेखा फरकसे<br />वासुदेवरावजी फरकसे<br />नंदाताई फरकसे</p>
           </div>
         </div>
 
@@ -435,7 +443,7 @@
           </div>
           <div class="family-member-group">
             <h4>आपले विनीत</h4>
-            <p>शारदाताई बंजारी<br />स्व. वामनरावजी बंजारी</p>
+            <p>शारदाताई वंजारी<br />स्व. वामनरावजी वंजारी</p>
           </div>
         </div>
 
@@ -476,7 +484,7 @@
         <div class="closing-sign">
           सप्रेम &nbsp;—&nbsp;
           <strong style="color:var(--gold2);font-family:'Cinzel',serif;font-size:1.1em;">
-            फरकसे व बंजारी कुटुंबीय
+            फरकसे व वंजारी कुटुंबीय
           </strong>
         </div>
 

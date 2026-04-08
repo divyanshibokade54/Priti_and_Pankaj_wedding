@@ -172,33 +172,30 @@ gsap.to('#closingInner', {
   setInterval(autoSlide, 2000);
 })();
 
-/* ── MUSIC ── */
+/* ── MUSIC & WELCOME SCREEN ── */
 var bgMusic = document.getElementById('bgMusic');
-var musicBtn = document.getElementById('musicBtn');
-var isPlaying = false;
-var firstInteraction = false;
+var welcomeOverlay = document.getElementById('welcomeOverlay');
+var openInvBtn = document.getElementById('openInvBtn');
 
 bgMusic.volume = 0.5;
-musicBtn.classList.add('music-off');
+document.body.style.overflow = 'hidden'; // Prevent scrolling until opened
 
-function toggleMusic() {
-  if (isPlaying) {
-    bgMusic.pause();
-    musicBtn.classList.add('music-off');
-    isPlaying = false;
-  } else {
-    bgMusic.play().then(function () {
-      musicBtn.classList.remove('music-off');
-      isPlaying = true;
-    }).catch(function (e) { console.log('Audio error:', e); });
-  }
+if (openInvBtn) {
+  openInvBtn.addEventListener('click', function () {
+    // Reveal site and play music
+    document.body.style.overflow = 'auto'; // allow scroll
+    welcomeOverlay.style.opacity = '0';
+    welcomeOverlay.style.visibility = 'hidden';
+    
+    bgMusic.play().catch(function(e) { 
+      console.log('Audio error:', e); 
+    });
+    
+    setTimeout(function() {
+      welcomeOverlay.style.display = 'none';
+      ScrollTrigger.refresh(); // recalculate animations now that it's visible
+    }, 1000); // match transition
+  });
 }
-
-document.body.addEventListener('click', function (e) {
-  if (!firstInteraction) {
-    firstInteraction = true;
-    if (e.target !== musicBtn) toggleMusic();
-  }
-}, { once: true });
 
 (function tick() { ScrollTrigger.update(); requestAnimationFrame(tick); })();
